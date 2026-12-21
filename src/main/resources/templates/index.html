@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${profile.nama} + ' | Portofolio'">Portofolio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Latar belakang efek Aurora -->
+    <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+    </div>
+
+    <!-- Navigasi -->
+    <header class="navbar">
+        <a href="#beranda" class="nav-brand" th:text="${profile.nama}">Putri Abelia</a>
+        <nav class="nav-links">
+            <a href="#pendidikan">Pendidikan</a>
+            <a href="#keahlian">Keahlian</a>
+            <a href="#proyek">Proyek</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Hero / Profil -->
+        <section id="beranda" class="hero glass-card">
+            <div class="avatar-ring">
+                <img th:src="@{${profile.fotoUrl}}" th:alt="${profile.nama}" class="avatar">
+            </div>
+            <div class="hero-content">
+                <span class="badge" th:text="${profile.programStudi}">Teknologi Rekayasa Perangkat Lunak</span>
+                <h1 th:text="${profile.nama}">Putri Abelia</h1>
+                <p class="nim">NIM: <span th:text="${profile.nim}">202515043</span></p>
+                <p class="bio" th:text="${profile.bio}"></p>
+                <div class="hero-actions">
+                    <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+                    <a th:href="${profile.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Riwayat Pendidikan -->
+        <section id="pendidikan" class="section">
+            <h2 class="section-title">Riwayat Pendidikan</h2>
+            <div class="grid-2">
+                <article class="glass-card card" th:each="edu : ${profile.riwayatPendidikan}">
+                    <span class="pill" th:text="${edu.tahun}">2025 - Sekarang</span>
+                    <h3 th:text="${edu.institusi}">Nama Institusi</h3>
+                    <p class="subtitle" th:text="${edu.jurusan}">Jurusan</p>
+                    <p class="muted" th:text="${edu.keterangan}">Keterangan</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Keahlian -->
+        <section id="keahlian" class="section">
+            <h2 class="section-title">Keahlian</h2>
+            <div class="grid-3">
+                <article class="glass-card card" th:each="skill : ${skills}">
+                    <div class="skill-header">
+                        <h3 th:text="${skill.nama}">Java &amp; Spring Boot</h3>
+                        <span class="pill" th:text="${skill.kategori}">Backend</span>
+                    </div>
+                    <div class="skill-meta">
+                        <span th:text="${skill.level}">Mahir</span>
+                        <span th:text="${skill.persentase} + '%'">80%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" th:style="'width:' + ${skill.persentase} + '%'"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Proyek -->
+        <section id="proyek" class="section">
+            <h2 class="section-title">Proyek</h2>
+            <div class="grid-3">
+                <article class="glass-card card" th:each="project : ${projects}">
+                    <h3 th:text="${project.judul}">Judul Proyek</h3>
+                    <p class="muted" th:text="${project.deskripsi}">Deskripsi proyek</p>
+                    <p class="tech-tag" th:text="${project.teknologi}">Java, Spring Boot</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Kontak -->
+        <section id="kontak" class="section">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="grid-2 contact-grid">
+                <div class="glass-card card contact-info">
+                    <h3>Mari Terhubung</h3>
+                    <p class="muted">Punya pertanyaan, saran, atau ingin berdiskusi seputar proyek? Kirim pesan lewat formulir di samping atau hubungi langsung melalui kontak berikut.</p>
+                    <div class="info-item">
+                        <span class="label">Email</span>
+                        <a th:href="'mailto:' + ${profile.email}" th:text="${profile.email}">email@contoh.com</a>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">GitHub</span>
+                        <a th:href="${profile.githubUrl}" target="_blank" rel="noopener noreferrer" th:text="${profile.githubUrl}">https://github.com/putriabelia</a>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="glass-card card contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="nama">Nama</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama kamu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pesan">Pesan</label>
+                        <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesanmu di sini..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+                    <div id="formStatus" class="form-status" role="status"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 <span th:text="${profile.nama}">Putri Abelia</span> &middot; Dibangun dengan Spring Boot &amp; Thymeleaf</p>
+    </footer>
+
+    <script th:inline="none">
+        const form = document.getElementById('contactForm');
+        const statusEl = document.getElementById('formStatus');
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            statusEl.className = 'form-status';
+            statusEl.textContent = 'Mengirim pesan...';
+
+            const payload = {
+                nama: document.getElementById('nama').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                pesan: document.getElementById('pesan').value.trim()
+            };
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    statusEl.className = 'form-status success';
+                    statusEl.textContent = 'Pesan berhasil dikirim. Terima kasih sudah menghubungi!';
+                    form.reset();
+                } else if (response.status === 400 && data.details) {
+                    const messages = Object.values(data.details).join(' • ');
+                    statusEl.className = 'form-status error';
+                    statusEl.textContent = messages;
+                } else {
+                    statusEl.className = 'form-status error';
+                    statusEl.textContent = data.error || 'Terjadi kesalahan saat mengirim pesan.';
+                }
+            } catch (err) {
+                statusEl.className = 'form-status error';
+                statusEl.textContent = 'Tidak dapat terhubung ke server. Pastikan aplikasi Spring Boot sedang berjalan.';
+            }
+        });
+    </script>
+</body>
+</html>
